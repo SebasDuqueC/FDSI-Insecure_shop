@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Producto {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  precioReal Float   @map("precio_real")
+  compras   Compra[]
+
+  @@map("productos")
+}
+
+model Compra {
+  id           Int      @id @default(autoincrement())
+  productoId   Int      @map("producto_id")
+  quantity     Int
+  totalCobrado Float    @map("total_cobrado")
+  createdAt    DateTime @default(now()) @map("created_at")
+  producto     Producto @relation(fields: [productoId], references: [id])
+
+  @@map("compras")
+}
